@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;color:#053f3c;background:#f4fbfa;-webkit-font-smoothing:antialiased;color-scheme:light}
+body{width:min(91%,74rem);margin:auto;padding:max(env(safe-area-inset-top),1.7rem) 0 max(env(safe-area-inset-bottom),1.8rem)}
+header,.brand,a,aside{display:flex;align-items:center}
+header{justify-content:space-between;padding:0 .15rem;margin:0 0 clamp(1.5rem,5vh,3.25rem)}
+.brand{gap:.54rem;font-size:clamp(1.21rem,2.15vw,1.6rem);font-weight:800;letter-spacing:-.045em}
+.brand img{width:1.8em;height:auto}
+.exam{font-size:.89rem;font-weight:700;letter-spacing:.08em;color:#286961}
+.exam b{color:#08796d}
+section{position:relative;isolation:isolate;background:#a0f0e4;border-radius:1.85rem;overflow:hidden;min-height:clamp(26rem,42vw,34rem);display:flex;align-items:center}
+.scene{position:absolute;z-index:-2;inset:0;height:100%;width:100%;object-fit:cover;object-position:64% center}
+section:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#a4f1e6 0%,#a4f1e6f7 23%,#a4f1e6cc 34%,#a4f1e600 56%)}
+.copy{padding:3rem 6.5%}
+h1,p{margin:0}
+h1{font-size:clamp(2.42rem,4.75vw,3.95rem);letter-spacing:.015em;line-height:1.19;font-weight:830}
+h1 span{position:relative}
+h1 svg{position:absolute;width:.67em;right:-.75em;top:-.17em;color:#f6a62d}
+.copy p{font-size:clamp(.95rem,1.42vw,1.13rem);line-height:1.65;margin:1.2rem 0 2rem;font-weight:550}
+a{justify-content:center;gap:1.4rem;width:fit-content;padding:1rem 1.85rem;color:#fff;background:#055a55;border-radius:1rem;font-size:1.13rem;line-height:1.4;font-weight:710;text-decoration:none;letter-spacing:.03em;transition:background .15s}
+a svg,aside svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;width:1.23em;height:1.23em}
+a:focus-visible{outline:3px solid #073635;outline-offset:4px}
+a:hover{background:#023e39}
+aside{align-items:flex-start;justify-content:center;gap:.52rem;margin:1.55rem auto 0;font-size:.96rem;color:#456663;line-height:1.75;text-wrap:pretty}
+aside svg{margin-top:.23rem;color:#16786e}
+@media(max-width:50rem){
+ body{width:min(91%,34rem);padding-top:max(1.1rem,env(safe-area-inset-top))}
+ header{margin-bottom:1.25rem}
+ .exam{font-size:.75rem}
+ section{display:block;border-radius:1.45rem;padding-bottom:clamp(12rem,59vw,19.2rem)}
+ .scene{inset:auto 0 0;height:clamp(12rem,59vw,19.2rem);object-position:84% center}
+ section:before{background:linear-gradient(#a4f1e6 1%,transparent 28%);top:auto;height:clamp(12rem,59vw,19.2rem)}
+ .copy{padding:clamp(1.9rem,8vw,2.55rem) 7% .4rem}
+ h1{font-size:clamp(2rem,9.3vw,3.25rem);line-height:1.23}
+ .copy p{font-size:clamp(.87rem,3.84vw,1rem);margin:.85rem 0 1.25rem;text-wrap:pretty}
+ a{padding:.9rem 1.4rem;font-size:1.02rem;border-radius:.85rem;gap:1.2rem}
+ aside{margin:1.1rem .25rem 0;font-size:.91rem}
+}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+
+[hidden]{display:none!important}
+#loading{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:78vh;min-height:78svh;text-align:center;color:#08534f;gap:.8rem}
+#loading strong{font-size:1.8rem;letter-spacing:-.04em}
+#slow{appearance:none;cursor:pointer;border:1px solid #92d5cb;border-radius:.8rem;background:#e2f9f5;font:inherit;padding:.65rem 1rem;color:#055a55;margin-top:1rem}
+#resume{margin-bottom:.7rem;color:#064944;background:#fff}

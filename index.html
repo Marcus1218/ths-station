@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4fbfa">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https://ths-study-hk.marcus12184126.chatgpt.site; base-uri 'none'; form-action 'none'">
+  <title>THS station｜DSE 旅遊與款待</title>
+  <meta name="description" content="旅遊與款待科學生溫習入口。登入後可按課題練習選擇題、重溫錯題及查看每月進度。">
+  <link rel="icon" href="./brand.svg" type="image/svg+xml">
+  <script defer src="./station.js"></script>
+  <link rel="stylesheet" id="entryStyles" href="./entrance.css">
+</head>
+<body>
+  <div id="loading" role="status" hidden>
+    <img alt="" src="./brand.svg" width="66" height="62">
+    <strong>THS station</strong>
+    <p>正在開啟練習…</p>
+    <button id="slow" hidden>先做 5 題示範練習</button>
+  </div>
+  <div id="entry">
+  <header>
+    <div class="brand"><img src="./brand.svg" width="54" height="50" alt=""><span lang="en">THS station</span></div>
+    <span class="exam" lang="en">HKDSE <b>2027</b></span>
+  </header>
+  <main>
+    <section aria-labelledby="welcome">
+      <img class="scene" src="./victoria.jpg" width="2172" height="724" alt="維港上嘅紅帆船同天星小輪">
+      <div class="copy">
+        <h1 id="welcome">旅遊與款待<br><span>選擇題練習<svg aria-hidden="true" viewBox="0 0 42 44"><path d="M6 19 10 4M17 23 31 10M21 34 38 32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+        <p>按課題練習，重溫錯題，掌握每月進度。</p>
+        <a id="resume" href="./" hidden>免登入試玩</a>
+        <a href="https://ths-study-hk.marcus12184126.chatgpt.site/?login=1" rel="noreferrer" aria-describedby="hint">學生登入
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+    <aside id="hint">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+      <p>毋須 GitHub 或 ChatGPT 帳戶。請在下一頁輸入香港電話號碼及班級密碼。<wbr>密碼每 4 星期更新一次，請向老師索取新密碼。</p>
+    </aside>
+  </main>
+  </div>
+</body>
+</html>
