@@ -372,13 +372,3 @@ dialog p,dialog h3{margin:17px 0;line-height:1.75}dialog h3{font-size:1.06rem}
  .header{gap:6px}
 }
 @media(max-width:370px){.account-actions{gap:2px}.sign-out{font-size:.86rem}}
-
-[hidden]{display:none!important}
-.sample .wrap{max-width:760px}
-.sample main.wrap{margin:1.2rem auto 3rem}
-.sample .header{height:70px}
-.sample .trial-note a{text-decoration:underline;margin-left:.75em}
-.sample .hint{display:block}
-.sample .note{font-weight:650}
-.sample .quiz{min-height:0}
-@media(max-width:540px){.sample .header strong{display:inline}.sample main.wrap{margin-top:.85rem}}

@@ -1,39 +1,36 @@
 <!doctype html>
-<html lang="zh-HK">
+<html lang="zh-HK" data-open-day="off">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f4fbfa">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#81d8d0">
   <meta name="referrer" content="no-referrer">
+  <meta name="description" content="THS station 旅遊與款待科學生登入。輸入全名、電話號碼及班級密碼或一次性密碼，繼續選擇題練習。">
   <meta name="robots" content="noindex,nofollow">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>THS station｜DSE 旅遊與款待</title>
-  <meta name="description" content="旅遊與款待科學生溫習入口。登入後可按課題練習選擇題、重溫錯題及查看每月進度。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://ths-study-hk.marcus12184126.chatgpt.site; connect-src https://ths-study-hk.marcus12184126.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>學生登入｜THS station · DSE 旅遊與款待</title>
   <link rel="icon" href="./brand.svg" type="image/svg+xml">
-  <link rel="stylesheet" id="entryStyles" href="./entrance.css">
+  <link rel="preload" as="image" href="./victoria.jpg">
+  <link rel="stylesheet" href="./login.css?v=11">
+  <script defer src="./access.js?v=11"></script>
 </head>
 <body>
-  <div id="entry">
-  <header>
-    <div class="brand"><img src="./brand.svg" width="54" height="50" alt=""><span lang="en">THS station</span></div>
-    <span class="exam" lang="en">HKDSE <b>2027</b></span>
-  </header>
-  <main>
-    <section aria-labelledby="welcome">
-      <img class="scene" src="./victoria.jpg" width="2172" height="724" alt="維港上嘅紅帆船同天星小輪">
-      <div class="copy">
-        <h1 id="welcome">旅遊與款待<br><span>選擇題練習<svg aria-hidden="true" viewBox="0 0 42 44"><path d="M6 19 10 4M17 23 31 10M21 34 38 32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-        <p>按課題練習，重溫錯題，掌握每月進度。</p>
-        <a href="https://ths-study-hk.marcus12184126.chatgpt.site/?login=1" rel="noreferrer" aria-describedby="hint">學生登入
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
-        </a>
+  <main class="login-shell" aria-label="THS station">
+    <div class="harbour">
+      <div class="brand"><img src="./brand.svg" width="48" height="45" alt=""><strong lang="en">THS station</strong></div>
+      <div class="intro">
+        <p class="subject">DSE 旅遊與款待</p>
+        <p class="practice">選擇題練習<svg aria-hidden="true" viewBox="0 0 42 44"><path d="M6 19 10 4M17 23 31 10M21 34 38 32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></p>
+      </div>
+    </div>
+    <section class="access-panel" aria-label="學生登入">
+      <p id="status" role="status">正在載入登入表格…</p>
+      <button id="retry" hidden type="button">重新載入</button>
+      <noscript>請啟用 JavaScript 後重新載入頁面。</noscript>
+      <div id="loginPanel" hidden>
+        <iframe id="studentSignIn" title="學生登入" referrerpolicy="no-referrer" sandbox="allow-same-origin allow-scripts allow-forms"></iframe>
       </div>
     </section>
-    <aside id="hint">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
-      <p>毋須 GitHub 或 ChatGPT 帳戶。請按下一頁指示填寫學生資料，並輸入老師提供的密碼。<wbr>班級密碼每 4 星期更新一次。</p>
-    </aside>
   </main>
-  </div>
 </body>
 </html>
