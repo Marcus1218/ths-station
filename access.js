@@ -279,6 +279,15 @@
       devicePending=Promise.resolve(e.data.device);
       error(typeof e.data.note==='string'?e.data.note:'');
       const wrapper=document.querySelector('.credentials');
+      // Some webviews report the inner viewport in device pixels. Cap
+      // layout width at the parent panel's measured width in CSS pixels.
+      function applyWidth(width){
+        if(!Number.isFinite(width)||width<1||width>4096)return;
+        document.body.style.maxWidth=width+'px';
+        document.body.classList.toggle('compact',width<=384);
+      }
+      applyWidth(e.data.width);
+      loginPort.onmessage=({data})=>{if(data?.kind==='width')applyWidth(data.width)};
       const resize=()=>loginPort.postMessage({kind:'height',height:Math.ceil(wrapper.getBoundingClientRect().height)+2});
       new ResizeObserver(resize).observe(wrapper);
       resize();refreshPeriod();
@@ -348,6 +357,15 @@
       if(e.origin!==apiBase||e.source!==frame.contentWindow||e.data?.kind!=='ths-ready')return;
       window.removeEventListener('message',ready);
       const pipe=new MessageChannel();
+      const available=()=>Math.floor(frame.closest('.access-panel').getBoundingClientRect().width);
+      let width=available();
+      const watch=new ResizeObserver(()=>{
+        const next=available();
+        if(next>0&&next!==width){
+          width=next;
+          pipe.port1.postMessage({kind:'width',width});
+        }
+      });
       pipe.port1.onmessage=({data})=>{
         if(active||locked)return;
         if(data?.kind==='height'&&Number.isFinite(data.height)){
@@ -357,12 +375,13 @@
         }else if(data?.kind==='signed-in'&&typeof data.auth?.token==='string'&&
           Number.isSafeInteger(data.auth.ends)&&Number.isSafeInteger(data.auth.now)&&
           /^[a-f0-9]{64}$/.test(data.profile)){
-          clearTimeout(timeout);pipe.port1.close();
+          clearTimeout(timeout);watch.disconnect();pipe.port1.close();
           loadStudy({profile:data.profile,token:data.auth.token},data.auth,performance.now());
         }
       };
       try{
-        frame.contentWindow.postMessage({kind:'ths-connect',salt,device,note},apiBase,[pipe.port2]);
+        frame.contentWindow.postMessage({kind:'ths-connect',salt,device,note,width},apiBase,[pipe.port2]);
+        watch.observe(frame.closest('.access-panel'));
       }catch{pipe.port1.close();fail(new DeviceError().message)}
     }
     window.addEventListener('message',ready);
